@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IELTS Writing Test Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Lora', serif;
+            background-color: #f7f8fc;
+        }
+        .brand-blue { color: #003366; }
+        .brand-blue-bg { background-color: #003366; }
+        .brand-accent { color: #0052cc; }
+        .brand-accent-bg { background-color: #0052cc; }
+        .text-dark { color: #172b4d; }
+        
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease;
+            padding: 0 1.5rem;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .task-tab {
+            cursor: pointer;
+            padding: 0.75rem 1.5rem;
+            font-weight: 600;
+            color: #42526e;
+            border-bottom: 3px solid transparent;
+            transition: color 0.3s, border-color 0.3s;
+        }
+        .task-tab.active {
+            color: #0052cc;
+            border-color: #0052cc;
+        }
+        .task-content {
+            display: none;
+        }
+        .task-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="text-dark">
+
+    <div class="container mx-auto p-4 sm:p-6 md:p-8 max-w-6xl">
+        
+        <!-- Header -->
+        <header class="text-center mb-10 fade-in">
+            <h1 class="text-4xl md:text-5xl font-bold brand-blue mb-2">IELTS Writing Test Report</h1>
+            <p class="text-lg text-gray-600">Official Performance Analysis</p>
+        </header>
+
+        <!-- Candidate Details & Overall Score -->
+        <section class="mb-12 grid md:grid-cols-3 gap-8">
+            <div class="md:col-span-2 card p-6 fade-in" style="transition-delay: 100ms;">
+                <h2 class="text-2xl font-bold brand-blue border-b pb-2 mb-4">Candidate Assessment</h2>
+                <div class="grid grid-cols-2 gap-x-6 gap-y-3 text-md">
+                    <strong class="text-gray-700">Candidate:</strong><span>Purich Uz (Assumed)</span>
+                    <strong class="text-gray-700">Date of Test:</strong><span>October 5, 2025</span>
+                    <strong class="text-gray-700">Test Center:</strong><span>IDP IELTS Virtual Testing</span>
+                </div>
+            </div>
+            <div class="card p-6 flex flex-col items-center justify-center fade-in" style="transition-delay: 200ms;">
+                <h3 class="text-xl font-semibold brand-blue mb-2">Overall Writing Score</h3>
+                <div class="text-7xl font-bold brand-accent">6.0</div>
+                <p class="text-gray-500">/ 9.0</p>
+            </div>
+        </section>
+
+        <!-- Task Scores -->
+        <section class="mb-12 grid md:grid-cols-2 gap-8">
+            <div class="card p-6 fade-in" style="transition-delay: 300ms;">
+                <h3 class="text-xl font-bold brand-blue mb-4 text-center">Writing Task 1 Score</h3>
+                <div class="relative w-48 h-48 mx-auto">
+                    <canvas id="task1Chart"></canvas>
+                    <div class="absolute inset-0 flex items-center justify-center text-4xl font-bold brand-blue">5.5</div>
+                </div>
+            </div>
+            <div class="card p-6 fade-in" style="transition-delay: 400ms;">
+                <h3 class="text-xl font-bold brand-blue mb-4 text-center">Writing Task 2 Score</h3>
+                <div class="relative w-48 h-48 mx-auto">
+                    <canvas id="task2Chart"></canvas>
+                     <div class="absolute inset-0 flex items-center justify-center text-4xl font-bold brand-blue">6.0</div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Detailed Analysis Section -->
+        <section class="fade-in" style="transition-delay: 500ms;">
+            <div class="flex justify-center border-b mb-6">
+                <div id="tab-task1" class="task-tab active" onclick="openTask('task1')">Task 1 Analysis</div>
+                <div id="tab-task2" class="task-tab" onclick="openTask('task2')">Task 2 Analysis</div>
+            </div>
+            
+            <!-- Task 1 Content -->
+            <div id="content-task1" class="task-content active space-y-8">
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold brand-blue mb-4">Criterion Breakdown (Task 1)</h3>
+                    <canvas id="task1CriteriaChart"></canvas>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-4 flex items-center"><i data-lucide="thumbs-up" class="w-6 h-6 mr-2"></i>Strengths</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i><span>**Clear Overview:** Successfully identified the main trend of rising elderly populations.</span></li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i><span>**Logical Structure:** Organized the response into clear, sensible paragraphs.</span></li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i><span>**Cohesive Devices:** Used appropriate linking words like 'Overall' and 'By 2020'.</span></li>
+                        </ul>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-xl font-bold text-red-700 mb-4 flex items-center"><i data-lucide="alert-triangle" class="w-6 h-6 mr-2"></i>Areas for Improvement</h3>
+                         <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><i data-lucide="x" class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0"></i><span>**Data Inaccuracy:** Critically misinterpreted the 2050 projection for Thailand (reported 36% instead of 30%).</span></li>
+                            <li class="flex items-start"><i data-lucide="x" class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0"></i><span>**Limited Vocabulary:** Lacked varied language for describing trends (e.g., 'surge', 'forecast').</span></li>
+                             <li class="flex items-start"><i data-lucide="x" class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0"></i><span>**Minor Errors:** Contained spelling mistakes ('white' for 'while') and a speculative conclusion.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                     <button class="accordion-btn w-full flex justify-between items-center text-left p-4 font-semibold text-lg text-gray-800 bg-gray-50 rounded-t-lg">
+                        <span>View Candidate's Original Answer for Task 1</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-700 leading-relaxed border-t">
+                             <p class="mt-4">The charts illustrate the proportion of people aged 65 and over in Thailand and Japan between 2000 and 2050, and also compare the two countries in 2020.</p>
+                             <p>Overall, both countries show a steady rise in the elderly population, with Japan having a much higher percentage than Thailand throughout the period.</p>
+                             <p>In 2000, around 6.5% of Thai people were aged 65 or older,compared to 17.2% in Japan. The figures for both countries increased gradually over time. By 2020, Thailand reached about 13%, white Japan almost doubled that at 28.4%. The upward trend is predicted to continue, with Thailand expected to reach 36% and Japan 35% in 2050.</p>
+                             <p>In conclusion, although Japan started with a higher proportion of senior citizens, Thailand’s elderly population is projected to grow more rapidly and even slightly exceed Japan by 2050.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="card">
+                     <button class="accordion-btn w-full flex justify-between items-center text-left p-4 font-bold text-lg brand-blue">
+                        <span>View Band 7.5+ Model Answer for Task 1</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-700 leading-relaxed">
+                             <p class="font-bold mb-2 mt-4">The provided line graph and bar chart detail the proportion of the population aged 65 and over in Thailand and Japan, covering the period from 2000 to 2050.</p>
+                             <p class="mb-2">Overall, it is immediately apparent that both nations are projected to experience a significant increase in their elderly populations. Throughout the entire timeframe, Japan consistently has a higher percentage of senior citizens than Thailand, although the gap between the two is expected to narrow by 2050.</p>
+                             <p>Looking at the details, in the year 2000, Japan’s elderly population stood at 17.2%, which was nearly three times higher than Thailand’s figure of just 6.5%. Over the next two decades, both countries saw this proportion climb steadily. The bar chart for 2020 highlights this growth, showing that 13.2% of Thailand's population was aged 65 or over, while Japan's figure had soared to 28.4%. The projections from 2020 to 2050 indicate that this upward trend will continue, albeit at different rates. Thailand's elderly population is forecast to undergo a rapid surge, more than doubling to reach 30% by 2050. In contrast, Japan’s growth is predicted to be slower, with its proportion of seniors rising to a peak of 35% in the same year.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Task 2 Content -->
+            <div id="content-task2" class="task-content space-y-8">
+                <div class="card p-6">
+                    <h3 class="text-2xl font-bold brand-blue mb-4">Criterion Breakdown (Task 2)</h3>
+                    <canvas id="task2CriteriaChart"></canvas>
+                </div>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card p-6">
+                        <h3 class="text-xl font-bold text-green-700 mb-4 flex items-center"><i data-lucide="thumbs-up" class="w-6 h-6 mr-2"></i>Strengths</h3>
+                        <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i><span>**Addresses Prompt:** Responded to both questions (problems and solutions) clearly.</span></li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i><span>**Logical Structure:** Essay is well-organized with a clear introduction, body paragraphs, and conclusion.</span></li>
+                            <li class="flex items-start"><i data-lucide="check" class="w-5 h-5 text-green-500 mr-2 mt-1 flex-shrink-0"></i><span>**Relevant Vocabulary:** Used appropriate topic-related language (e.g., 'workforce', 'taxpayers').</span></li>
+                        </ul>
+                    </div>
+                    <div class="card p-6">
+                        <h3 class="text-xl font-bold text-red-700 mb-4 flex items-center"><i data-lucide="alert-triangle" class="w-6 h-6 mr-2"></i>Areas for Improvement</h3>
+                         <ul class="space-y-3 text-gray-700">
+                            <li class="flex items-start"><i data-lucide="x" class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0"></i><span>**Underdeveloped Ideas:** Main points need more explanation and specific examples to be fully developed.</span></li>
+                            <li class="flex items-start"><i data-lucide="x" class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0"></i><span>**Simplistic Cohesion:** Relied on basic linking words ("Another thing is..."). More sophisticated transitions are needed.</span></li>
+                             <li class="flex items-start"><i data-lucide="x" class="w-5 h-5 text-red-500 mr-2 mt-1 flex-shrink-0"></i><span>**Grammatical Errors:** Contained some awkward phrasing ("fewer can slow down the economy") and minor inaccuracies.</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                     <button class="accordion-btn w-full flex justify-between items-center text-left p-4 font-semibold text-lg text-gray-800 bg-gray-50 rounded-t-lg">
+                        <span>View Candidate's Original Answer for Task 2</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-700 leading-relaxed border-t">
+                            <p class="mt-4">Nowadays, the number of elderly people is rising in many countries, especially in Asia. This situation brings several problems for both individuals and society, but there are also possible solutions to deal with it.</p>
+                            <p>One main problem is that older people often face health issues, so they need more medical care and support. This increases the cost of healthcare for families and governments. Another issue is that fewer can slow down the economy and reduce productivity. In addition, when the working population becomes smaller, there are fewer taxpayers to support social service.</p>
+                            <p>To solve these problems, governments should encourage people to work longer and retire later. This can help maintain the workforce. Another thing is to promote healthy lifestyles among older adults, so they can stay active and independent. Also, counties can support families who take care of elderly relatives by giving them financial help or services such as nursing centers.</p>
+                            <p>In conclusion, although an aging population creates economic and social challenges, these problems can be reduced if both the government and individuals work together to support the elderly and promote active aging.</p>
+                        </div>
+                    </div>
+                </div>
+                 <div class="card">
+                     <button class="accordion-btn w-full flex justify-between items-center text-left p-4 font-bold text-lg brand-blue">
+                        <span>View Band 7.5+ Model Answer for Task 2</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="p-6 pt-0 text-gray-700 leading-relaxed">
+                             <p class="font-bold mb-2 mt-4">In numerous nations, particularly developed ones like Japan and increasingly in countries such as Thailand, a significant demographic shift is occurring: the proportion of senior citizens is rising steadily. This trend presents a range of complex problems for both individuals and the wider society, though proactive measures can be implemented to mitigate these challenges.</p>
+                             <p class="mb-2">The primary problems associated with an aging population are economic and social. For individuals, a longer lifespan can lead to financial insecurity if retirement savings are inadequate... From a societal perspective, this demographic trend creates immense fiscal strain... a reduction in the working-age population can lead to labor shortages and a potential decline in economic productivity and innovation.</p>
+                             <p class="mb-2">To address these multifaceted issues, governments and societies can adopt several strategic measures. Firstly, policies that encourage a more flexible approach to retirement should be implemented... Secondly, a greater emphasis must be placed on preventative healthcare... Finally, supporting family caregivers is crucial. This can be achieved through financial subsidies, respite care services, and community-based support networks...</p>
+                             <p>In conclusion, while an aging population poses significant economic and social hurdles, these can be effectively managed. Through a combination of economic reforms, a focus on preventative health, and robust support for families, societies can ensure that their senior citizens are able to live with dignity and continue contributing positively to the community.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        // Chart.js Configuration
+        const chartOptions = {
+            circumference: 180,
+            rotation: -90,
+            cutout: '80%',
+            plugins: {
+                tooltip: { enabled: false },
+                legend: { display: false }
+            },
+            animation: {
+                duration: 1500,
+                easing: 'easeOutBounce'
+            }
+        };
+
+        const createDoughnutChart = (id, score, color) => {
+            const ctx = document.getElementById(id).getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    datasets: [{
+                        data: [score, 9 - score],
+                        backgroundColor: [color, '#e9ecef'],
+                        borderColor: ['#ffffff'],
+                        borderWidth: 2,
+                    }]
+                },
+                options: chartOptions
+            });
+        };
+        
+        const createBarChart = (id, scores, labels) => {
+            const ctx = document.getElementById(id).getContext('2d');
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Band Score',
+                        data: scores,
+                        backgroundColor: ['#3b82f6', '#10b981', '#8b5cf6', '#f97316'],
+                        borderRadius: 5,
+                        borderSkipped: false,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 9,
+                            grid: { display: false },
+                        },
+                        y: {
+                           grid: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `Score: ${context.raw}`;
+                                }
+                            }
+                        }
+                    },
+                    animation: {
+                        duration: 1200,
+                        easing: 'easeInOutQuad'
+                    }
+                }
+            });
+        };
+        
+        // Tab functionality
+        function openTask(taskName) {
+            document.querySelectorAll('.task-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.task-tab').forEach(el => el.classList.remove('active'));
+            document.getElementById('content-' + taskName).classList.add('active');
+            document.getElementById('tab-' + taskName).classList.add('active');
+        }
+
+        // Accordion functionality
+        const accordionBtns = document.querySelectorAll('.accordion-btn');
+        accordionBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const content = this.nextElementSibling;
+                const icon = this.querySelector('svg');
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    content.style.padding = '0 1.5rem';
+                    if (icon) icon.style.transform = 'rotate(0deg)';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    content.style.padding = '0 1.5rem 1.5rem';
+                    if (icon) icon.style.transform = 'rotate(180deg)';
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: unobserve after first animation
+                    // observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+        
+        // Initializing Charts
+        window.addEventListener('load', () => {
+            createDoughnutChart('task1Chart', 5.5, '#0052cc');
+            createDoughnutChart('task2Chart', 6.0, '#0052cc');
+            
+            const task1Labels = ['Task Achievement', 'Coherence & Cohesion', 'Lexical Resource', 'Grammatical Range & Accuracy'];
+            const task1Scores = [5.0, 6.0, 5.0, 6.0];
+            createBarChart('task1CriteriaChart', task1Scores, task1Labels);
+            
+            const task2Labels = ['Task Response', 'Coherence & Cohesion', 'Lexical Resource', 'Grammatical Range & Accuracy'];
+            const task2Scores = [6.0, 6.0, 6.0, 6.0];
+            createBarChart('task2CriteriaChart', task2Scores, task2Labels);
+        });
+
+    </script>
+</body>
+</html>
+
